@@ -1,10 +1,9 @@
 package com.amplify.amplify_backend.service
 
 import com.amplify.amplify_backend.CreateProductRequest
-import com.amplify.amplify_backend.model.Product
+import com.amplify.amplify_backend.model.ProductDocument
 import com.amplify.amplify_backend.repository.CategoryRepository
 import com.amplify.amplify_backend.repository.ProductRepository
-import jakarta.transaction.Transactional
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
 import org.springframework.stereotype.Service
@@ -15,45 +14,39 @@ class ProductService(
     private val categoryRepository: CategoryRepository
 ) {
 
-    fun getProducts():List<Product> {
+    fun getProducts(): List<ProductDocument> {
         return productRepository.findAll()
     }
 
-    @Transactional
-    fun createProduct(createProductRequest: CreateProductRequest): Product {
-        val category = categoryRepository.findById(createProductRequest.categoryId)
-            .orElseThrow{ IllegalArgumentException("Category not found") }
+    fun createProduct(request: CreateProductRequest): ProductDocument {
+        val category = categoryRepository.findById(request.categoryId)
+            .orElseThrow { IllegalArgumentException("Category not found with id=${request.categoryId}") }
 
-        /*
-        * In case if we want to create product even there is no category available
-        *
-        *    .orElseGet {
-                categoryRepository.save(Category(name = "Uncategorized"))
-            }
-        *
-        * */
-
-        val product = Product(
-            name = createProductRequest.name,
-            price = createProductRequest.price,
-            stock = createProductRequest.stock,
-            description = createProductRequest.description
+        val product = ProductDocument(
+            name = request.name,
+            description = request.description,
+            price = request.price,
+            stock = request.stock,
+            categoryId = category.id.orEmpty(),
+            categoryName = category.name
         )
 
-        category.addProduct(product)
         return productRepository.save(product)
     }
 
-    @Transactional
-    fun getFilteredProducts(search: String, pageable: Pageable): Page<Product> {
+    fun getFilteredProducts(search: String, pageable: Pageable): Page<ProductDocument> {
         return productRepository.findByNameContainingIgnoreCase(search, pageable)
     }
 
-    fun updateProduct(product: Product) {
-        productRepository.save(product)
+    fun updateProduct(product: ProductDocument): ProductDocument {
+        require(!product.id.isNullOrBlank()) { "Product id is required for update" }
+        return productRepository.save(product)
     }
 
-    fun deleteProduct(id: Int) {
+    fun deleteProduct(id: String) {
+        if (!productRepository.existsById(id)) {
+            throw IllegalArgumentException("Product not found with id=$id")
+        }
         productRepository.deleteById(id)
     }
 }

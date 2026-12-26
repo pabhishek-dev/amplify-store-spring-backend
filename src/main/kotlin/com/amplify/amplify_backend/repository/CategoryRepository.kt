@@ -1,10 +1,8 @@
 package com.amplify.amplify_backend.repository
 
-import com.amplify.amplify_backend.model.Category
-import org.springframework.data.jpa.repository.JpaRepository
-import org.springframework.stereotype.Repository
+import com.amplify.amplify_backend.model.CategoryDocument
+import org.springframework.data.mongodb.repository.MongoRepository
 
-@Repository
-interface CategoryRepository : JpaRepository<Category, Int>{
-
+interface CategoryRepository : MongoRepository<CategoryDocument, String> {
+    fun findByNameIgnoreCase(name: String): CategoryDocument?
 }

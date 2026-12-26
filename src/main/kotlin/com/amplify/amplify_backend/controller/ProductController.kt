@@ -1,7 +1,7 @@
 package com.amplify.amplify_backend.controller
 
 import com.amplify.amplify_backend.CreateProductRequest
-import com.amplify.amplify_backend.model.Product
+import com.amplify.amplify_backend.model.ProductDocument
 import com.amplify.amplify_backend.service.ProductService
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
@@ -18,7 +18,7 @@ class ProductController(
     private val productService: ProductService
 ) {
     @GetMapping("/products")
-    fun getProducts(): List<Product>{
+    fun getProducts(): List<ProductDocument>{
         return productService.getProducts()
     }
 
@@ -28,12 +28,12 @@ class ProductController(
     }
 
     @PutMapping("/products")
-    fun updateProduct(@RequestBody product: Product){
+    fun updateProduct(@RequestBody product: ProductDocument){
         productService.updateProduct(product)
     }
 
     @DeleteMapping("/products")
-    fun deleteProducts(@RequestParam id: Int){
+    fun deleteProducts(@RequestParam id: String){
         productService.deleteProduct(id)
     }
 }

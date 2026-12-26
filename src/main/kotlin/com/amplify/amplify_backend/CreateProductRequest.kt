@@ -1,7 +1,7 @@
 package com.amplify.amplify_backend
 
 data class CreateProductRequest(
-    val categoryId: Int,
+    val categoryId: String,
     val name: String,
     val price:Int,
     val description: String = "",

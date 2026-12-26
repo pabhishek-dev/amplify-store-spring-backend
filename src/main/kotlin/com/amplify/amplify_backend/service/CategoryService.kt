@@ -1,7 +1,7 @@
 package com.amplify.amplify_backend.service
 
 import com.amplify.amplify_backend.CreateCategoryRequest
-import com.amplify.amplify_backend.model.CategoryDocument
+import com.amplify.amplify_backend.document.CategoryDocument
 import com.amplify.amplify_backend.repository.CategoryRepository
 import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.stereotype.Service

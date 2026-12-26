@@ -1,4 +1,4 @@
-package com.amplify.amplify_backend.model
+package com.amplify.amplify_backend.document
 
 import org.springframework.data.annotation.Id
 import org.springframework.data.mongodb.core.index.Indexed

@@ -1,6 +1,6 @@
 package com.amplify.amplify_backend.repository
 
-import com.amplify.amplify_backend.model.ProductDocument
+import com.amplify.amplify_backend.document.ProductDocument
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
 import org.springframework.data.mongodb.repository.MongoRepository

@@ -1,7 +1,7 @@
 package com.amplify.amplify_backend.service
 
 import com.amplify.amplify_backend.CreateProductRequest
-import com.amplify.amplify_backend.model.ProductDocument
+import com.amplify.amplify_backend.document.ProductDocument
 import com.amplify.amplify_backend.repository.CategoryRepository
 import com.amplify.amplify_backend.repository.ProductRepository
 import org.springframework.data.domain.Page

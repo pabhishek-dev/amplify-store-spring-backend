@@ -1,7 +1,7 @@
 package com.amplify.amplify_backend.controller
 
 import com.amplify.amplify_backend.CreateProductRequest
-import com.amplify.amplify_backend.model.ProductDocument
+import com.amplify.amplify_backend.document.ProductDocument
 import com.amplify.amplify_backend.service.ProductService
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
